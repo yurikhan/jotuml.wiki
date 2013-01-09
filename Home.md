@@ -1,1 +1,1 @@
-Welcome to the jotuml wiki!
+[[Blog]]
