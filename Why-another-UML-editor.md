@@ -2,7 +2,9 @@
 
 This depends on what we mean by “we”, and what we mean by “enough”.
 
-We the developers in big enterprisey corporations with rich budgets for tools, we do, because our bosses have already settled on a specific tool and bought us a site-wide license. We the individual programmers of not-for-profit home projects, we do, since many UML tools have community editions. But we the developers in not-so-big companies, we don’t. We cannot justify to our bosses the need for purchase, and we cannot use the community editions by license terms.
+* We the developers in big enterprisey corporations with rich budgets for tools, do, because our bosses have already settled on a specific tool and bought us a site-wide license.
+* We the individual programmers of not-for-profit home projects, do, since we can choose any tool and many of them have community editions that can be used for free.
+* But we the developers in not-so-big companies, don’t. We cannot justify to our bosses the need for purchase, and we cannot use the community editions by license terms. We can either use the few completely free ones (which limits our choice severely), or buy licenses out of our pockets (which we’d rather not).
 
 **I want to build a UML tool that is both free as in beer and Free as in speech.**
 
@@ -22,9 +24,11 @@ Additionally, many existing UML editors possess one or more of the following def
 
 * _Designed for people who get things right from the start._ Ever found yourself having a class with 15 methods and wishing you had created it as an interface? In many editors, your only solution is to recreate it from scratch (or hack the model file), although on paper the only change necessary would be to draw an interface stereotype icon in the top right of the class box.
 
-  **I want small presentation changes to correspond to small editing actions.** Right-click class, select “Turn to interface” (or package, or node, or any other entity). Right-click association, select “Turn to dependency” (or generalization, or any other relationship). Right-click generalization, select “Reverse”. Everything that can be preserved through such transfiguration, should. Everything that cannot, may raise a confirmation box or (better) a warning bar.
+  **I want small presentation changes to correspond to small editing actions, and I expect changes that affect a certain graphical element to start with a gesture directed at that element.** Edit class names, attributes and operations, association roles, association end multiplicities and attribute names in-site. Right-click class, select “Turn to interface” (or package, or node, or any other entity). Right-click association, select “Turn to dependency” (or generalization, or any other relationship). Right-click association end, select “Aggregation” (composition, navigable, non-navigable). Right-click generalization, select “Reverse”. Everything that can be meaningfully preserved through such transfiguration, should. Everything that cannot, may raise a confirmation box or (better) a warning bar.
 
 ***
+
+Below I quickly review the few UML editors that are available in stock Ubuntu repositories.
 
 * **ArgoUML** 0.34: In Java with its characteristic Swing widget style and wrong font antialiasing. Does not allow many C++ types (even when C++ notation is turned on). No easy transfigurations. **Advantages:** writing class attributes and operations kinda works, in-site (but only for one attribute or operation at a time). Also, each class has handles that you can drag to create a relationship without involving the toolbar.
 
