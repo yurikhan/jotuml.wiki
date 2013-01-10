@@ -1,4 +1,6 @@
-Starting the project, I convinced myself that structuring it in a Model-View-Controller way is a Good Thing. [This article](http://mmakowski.com/wiki/tech:haskell_mvc) explains a possible way to implement MVC in Haskell. MVC subdivides the application in three relatively independent parts: the Model, the View and the Controller.
+Starting the project, I convinced myself that structuring it in a Model-View-Controller way is a Good Thing. The article [Haskell MVC] by Maciek Makowski explains a possible way to implement MVC in Haskell. MVC subdivides the application in three relatively independent parts: the Model, the View and the Controller.
+
+[Haskell MVC]: http://mmakowski.com/wiki/tech:haskell_mvc
 
 * The Model is the data structure that represents what we work with, for what it _is_. Data files are snapshots of the Model only.
 * The View defines what it _looks like_. It comprises the UI widgets that we use to edit the Model.
@@ -10,15 +12,19 @@ So this post will discuss our Model.
 
 In an object-oriented language the issue would not even arise. The UML specification describes in excruciating detail the so-called Metamodel, the model of UML in terms of UML itself. But we cannot directly represent objects and object references in Haskell. So we need to explore another approach.
 
-On the surface, it seems that a UML diagram is a graph. A (directed) graph is a set of vertices _V_ and a set of edges _E_ ⊆ _V_ × _V_, where the first vertex is the source and the second is the target. So we set us up a graph library and start prototyping.
+On the surface, it seems that a UML diagram is a graph. A (directed) graph is a set of vertices <var>V</var> and a set of edges <var>E</var> ⊆ <var>V</var> × <var>V</var>, where the first vertex is the source and the second is the target. So we set us up a graph library and start prototyping.
 
 _Aside: In some graph theory articles (and indeed in the FGL library I’m using), vertices are called nodes. I will actively avoid the term “node”, because it has specific meaning in UML._
 
 Now, an abstract graph does not have any information about where vertices are placed and how edges are routed. To allow us to store this data, the library lets us attach labels to vertices and edges, as long as all vertex labels are of the same type, and all edge labels are of the same type (possibly different from that of vertex labels). For the prototype, each vertex will be labeled with a pair of coordinates, and each edge with a list of such pairs denoting the points of a polyline. Also, for simplicity, each such list will have exactly two elements, thus degenerating polylines into line segments.
 
-About 2 days and 500 lines later, we have a working [simple graph editor](https://github.com/yurivkhan/jotuml/tree/536976e2aac2a74e699ec7e72fa58f2e9872610a/prototypes). We can left-click on empty areas to add vertices, left-drag from one vertex to another to add edges, middle-drag vertices around, and middle-drag edge ends to reconnect them. We can also right-click and delete vertices and edges.
+About 2 days and 500 lines later, we have a working [simple graph editor][]. We can left-click on empty areas to add vertices, left-drag from one vertex to another to add edges, middle-drag vertices around, and middle-drag edge ends to reconnect them. We can also right-click and delete vertices and edges.
 
-But what we also have is an understanding of the underlying graph library limitation. Namely, vertices have identity (are identified with sequential integer numbers), while edges do not (are represented as pairs of integers denoting the source and target). For us this means we cannot have two distinct edges going from one vertex to another. But for some UML diagrams we need precisely this — e.g. in the diagram for the [Composite design pattern](http://en.wikipedia.org/wiki/Composite_pattern) the Composite both generalizes Component and aggregates a bunch of them. The diagram is therefore not a simple digraph but a _multidigraph_, a structure that allows multiple edges between any two vertices.
+[simple graph editor]: https://github.com/yurivkhan/jotuml/tree/536976e2aac2a74e699ec7e72fa58f2e9872610a/prototypes
+
+But what we also have is an understanding of the underlying graph library limitation. Namely, vertices have identity (are identified with sequential integer numbers), while edges do not (are represented as pairs of integers denoting the source and target). For us this means we cannot have two distinct edges going from one vertex to another. But for some UML diagrams we need precisely this — e.g. in the diagram for the [Composite design pattern][] the Composite both generalizes Component and aggregates a bunch of them. The diagram is therefore not a simple digraph but a _multidigraph_, a structure that allows multiple edges between any two vertices.
+
+[Composite design pattern]: http://en.wikipedia.org/wiki/Composite_pattern
 
 To solve this problem, we can either go searching for a different graph library, or try a graph transformation technique sometimes used for road networks (unfortunately I don’t know the name, it’s kinda between a line graph and a total graph but not exactly either of these): We will give edges an identity of their own, by turning them into vertices, and adding new edges for each pair of a vertex-vertex and an edge-vertex that correspond to a vertex and edge that were incident in the original graph. (Instead of talking about vertex-vertices, edge-vertices and edges, I will continue calling them vertices, edges and incidences.) Let’s see what that buys us.
 
@@ -47,6 +53,6 @@ Finally, there is one more thing. The UML metamodel separates `ModelElement`s an
 To sum up:
 
 * The Model is a labeled graph of Elements and References.
-* Each concrete class descending from the Element abstract class in the UML metamodel maps to a kind of Element, represented by a distinct data constructor in the element label type. That data constructor has fields for simple (non-reference) attributes of the metamodel class.
+* Each concrete class descending from the `Element` abstract class in the UML metamodel maps to a kind of Element, represented by a distinct data constructor in the element label type. That data constructor has fields for simple (non-reference) attributes of the metamodel class.
 * Associations in the metamodel map to kinds of references, with a distinct data constructor in the reference label type for each. For example, the association `ModelElement +ownedElement * ──◆ 0..1 +namespace Namespace` will be represented as a reference with an `ElementOwnership VisibilityKind Bool` label. Reference directions will be decided upon on a case-by-case basis.
 * Presentation elements will be defined as need arises.
