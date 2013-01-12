@@ -1,1 +1,2 @@
 [[Blog]]
+[[Haskell coding style]]
