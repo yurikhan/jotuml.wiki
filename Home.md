@@ -1,2 +1,2 @@
-[[Blog]]
-[[Haskell coding style]]
+* [[Blog]]
+* [[Haskell coding style]]
