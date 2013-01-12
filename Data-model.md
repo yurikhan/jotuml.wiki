@@ -16,11 +16,11 @@ On the surface, it seems that a UML diagram is a graph. A (directed) graph is a 
 
 _Aside: In some graph theory articles (and indeed in the FGL library I’m using), vertices are called nodes. I will actively avoid the term “node”, because it has specific meaning in UML._
 
-Now, an abstract graph does not have any information about where vertices are placed and how edges are routed. To allow us to store this data, the library lets us attach labels to vertices and edges, as long as all vertex labels are of the same type, and all edge labels are of the same type (possibly different from that of vertex labels). For the prototype, each vertex will be labeled with a pair of coordinates, and each edge with a list of such pairs denoting the points of a polyline. Also, for simplicity, each such list will have exactly two elements, thus degenerating polylines into line segments.
+Now, an abstract graph does not have any information about where vertices are placed and how edges are routed. To allow us to store this data, the library lets us attach labels to vertices and edges, as long as all vertex labels are of the same type, and all edge labels are of the same type (possibly different from that of vertex labels). For the prototype, each vertex will be labeled with a pair of coordinates, and each edge with a list of such pairs denoting the points of a polyline.
 
 About 3 days and 600 lines later, we have a working [simple graph editor][]. We can left-click on empty areas to add vertices, left-drag from one vertex to another to add edges, middle-drag vertices around, and middle-drag edge ends to reconnect them. We can also right-click and delete vertices and edges.
 
-[simple graph editor]: https://github.com/yurivkhan/jotuml/tree/40c7d988b771d2db93d879a4fa8ac81fdc07eb76/prototypes
+[simple graph editor]: https://github.com/yurivkhan/jotuml/tree/929548fad30cc985d05e31ae89946f523aa991c8/prototypes
 
 But what we also have is an understanding of the underlying graph library limitation. Namely, vertices have identity (are identified with sequential integer numbers), while edges do not (are represented as pairs of integers denoting the source and target). For us this means even though we can have two edges going from one vertex to another, we cannot conveniently distinguish them. But for some UML diagrams we need precisely this — e.g. in the diagram for the [Composite design pattern][] the Composite both generalizes Component and aggregates a bunch of them, and we want to be able to manipulate the generalization separately from the aggregation.
 
