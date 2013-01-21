@@ -1,6 +1,6 @@
 Starting the project, I convinced myself that structuring it in a Model-View-Controller way is a Good Thing. The article [Haskell MVC] by Maciek Makowski explains a possible way to implement MVC in Haskell. MVC subdivides the application in three relatively independent parts: the Model, the View and the Controller.
 
-[Haskell MVC]: http://mmakowski.com/wiki/tech:haskell_mvc
+[Haskell MVC]: http://web.archive.org/web/20110724162023/http://www.mmakowski.com/wiki/tech:haskell_mvc
 
 * The Model is the data structure that represents what we work with, for what it _is_. Data files are snapshots of the Model only.
 * The View defines what it _looks like_. It comprises the UI widgets that we use to edit the Model.
