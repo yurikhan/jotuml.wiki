@@ -39,3 +39,5 @@ Below I quickly review the few UML editors that are available in stock Ubuntu re
 * **Umbrello** 2.8.5: Structural editing. Can add an attribute or operation via context menu, but cannot edit existing ones without going through the class properties dialog. Interfaces can be transfigured into classes, but not vice-versa. Graphical syntax violations (such as trying to add an association to a note) throws a modal error box. **Advantages:** Native-looking UI. Allows C++ types.
 
 * **UMLet** 11.3: Java, Swing, fonts. No notion of model — just diagramming. **Advantages:** Almost in-site editing (side panel). Very little syntax validation. Transfiguration is possible by copy/pasting attribute/operation definitions from the side panel.
+
+* **draw.io**, free under Apache 2.0 license since 2017-05. No notion of model — just diagramming. No transfigurations. No auto-sizing. **Advantages:** Web application. C++ types work.
